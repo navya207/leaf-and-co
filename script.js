@@ -152,6 +152,8 @@ function validateForm() {
   const address = document.getElementById('address').value.trim();
 
   const nameError = name ? '' : 'Full name is required';
+  const lastName = document.getElementById('last-name').value.trim();
+  const lastNameError = lastName ? '' : 'Last name is required';
   let emailError = '';
   if (!email) {
     emailError = 'Email is required';
@@ -168,17 +170,19 @@ function validateForm() {
   const addressError = address ? '' : 'Address is required';
 
   showError('full-name', 'full-name-error', nameError);
+  showError('last-name', 'last-name-error', lastNameError);
   showError('email', 'email-error', emailError);
   showError('phone', 'phone-error', phoneError);
   showError('address', 'address-error', addressError);
 
-  return !nameError && !emailError && !phoneError && !addressError;
+  return !nameError && !lastNameError && !emailError && !phoneError && !addressError;
 }
 
 function placeOrder() {
   const cart = getCart();
   const order = {
     orderNumber: String(Math.floor(100000 + Math.random() * 900000)),
+    lastName: document.getElementById('last-name').value.trim(),
     items: cart,
     total: cartTotal(cart),
     phone: document.getElementById('phone').value
@@ -209,6 +213,7 @@ function initConfirmation() {
   }
 
   document.getElementById('order-number').textContent = order.orderNumber;
+  document.getElementById('order-last-name').textContent = 'Last name: ' + order.lastName;
   document.getElementById('order-phone').textContent = 'Phone: ' + order.phone;
   document.getElementById('order-items').innerHTML = order.items.map(item => `
     <li id="ordered-${item.id}">${item.name} x ${item.qty} = ${money(item.price * item.qty)}</li>`).join('');
