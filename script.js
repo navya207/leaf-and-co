@@ -167,23 +167,15 @@ function validateForm() {
   } else if (!/^\d{10}$/.test(phone)) {
     phoneError = 'Phone number must be 10 digits';
   }
-  const zip = document.getElementById('zip').value;
-  let zipError = '';
-  if (!zip.trim()) {
-    zipError = 'Enter your zip code';
-  } else if (!/^\d{5}$/.test(zip)) {
-    zipError = 'Zip code must be 5 digits';
-  }
   const addressError = address ? '' : 'Address is required';
 
   showError('full-name', 'full-name-error', nameError);
   showError('last-name', 'last-name-error', lastNameError);
   showError('email', 'email-error', emailError);
   showError('phone', 'phone-error', phoneError);
-  showError('zip', 'zip-error', zipError);
   showError('address', 'address-error', addressError);
 
-  return !nameError && !lastNameError && !emailError && !phoneError && !zipError && !addressError;
+  return !nameError && !lastNameError && !emailError && !phoneError && !addressError;
 }
 
 function placeOrder() {
@@ -193,8 +185,7 @@ function placeOrder() {
     lastName: document.getElementById('last-name').value.trim(),
     items: cart,
     total: cartTotal(cart),
-    phone: document.getElementById('phone').value,
-    zip: document.getElementById('zip').value
+    phone: document.getElementById('phone').value
   };
   writeJSON(ORDER_KEY, order);
   saveCart([]);
@@ -224,7 +215,6 @@ function initConfirmation() {
   document.getElementById('order-number').textContent = order.orderNumber;
   document.getElementById('order-last-name').textContent = 'Last name: ' + order.lastName;
   document.getElementById('order-phone').textContent = 'Phone: ' + order.phone;
-  document.getElementById('order-zip').textContent = 'Zip code: ' + order.zip;
   document.getElementById('order-items').innerHTML = order.items.map(item => `
     <li id="ordered-${item.id}">${item.name} x ${item.qty} = ${money(item.price * item.qty)}</li>`).join('');
   document.getElementById('order-total').textContent = 'Total: ' + money(order.total);
